@@ -1,0 +1,11 @@
+{
+  "name": "TERRA GUARD",
+  "description": "Planetary real-time landslide & multi-hazard disaster intelligence, prediction, early-warning and crisis response platform aligned with UNDRR, UN-SPIDER, and WMO standards.",
+  "requestFramePermissions": [
+    "geolocation",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
