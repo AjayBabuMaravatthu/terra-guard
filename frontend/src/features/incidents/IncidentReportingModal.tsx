@@ -14,7 +14,13 @@ export const IncidentReportingModal: React.FC = () => {
   const [lng, setLng] = useState<number>(88.6065);
   const [severity, setSeverity] = useState<Severity>('HIGH');
   const [description, setDescription] = useState('Observed soil movement and widening ground cracks along the highway embankment.');
-  
+  const [reportedBy, setReportedBy] = useState('Citizen Reporter');
+  const [peopleHarmed, setPeopleHarmed] = useState<number>(0);
+  const [injuredCount, setInjuredCount] = useState<number>(0);
+  const [deceasedCount, setDeceasedCount] = useState<number>(0);
+  const [medicalNeeds, setMedicalNeeds] = useState('Pain relief, dehydration support, basic first aid, and trauma triage.');
+  const [recommendedMedicines, setRecommendedMedicines] = useState('Paracetamol, ORS, antiseptic wipes, sterile dressings, oxygen support if needed.');
+
   // Image and AI demo analysis state
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isAnalyzingImage, setIsAnalyzingImage] = useState(false);
@@ -117,7 +123,7 @@ export const IncidentReportingModal: React.FC = () => {
         lng,
         severity,
         riskScore: severity === 'CRITICAL' ? 88 : severity === 'HIGH' ? 72 : severity === 'MEDIUM' ? 52 : 28,
-        description,
+        description: `${description}\n\nReporter: ${reportedBy}\nPeople harmed: ${peopleHarmed}\nInjured: ${injuredCount}\nDeceased: ${deceasedCount}\nMedical needs: ${medicalNeeds}\nRecommended medicines: ${recommendedMedicines}`,
         imageUrl: imagePreview || undefined,
         aiAnalysis: aiAnalysisResult || undefined,
       });
@@ -245,6 +251,53 @@ export const IncidentReportingModal: React.FC = () => {
             </div>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              Reported by
+              <input
+                value={reportedBy}
+                onChange={(e) => setReportedBy(e.target.value)}
+                placeholder="Citizen reporter name"
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
+
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              People harmed
+              <input
+                type="number"
+                min={0}
+                value={peopleHarmed}
+                onChange={(e) => setPeopleHarmed(Number(e.target.value) || 0)}
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              Injured
+              <input
+                type="number"
+                min={0}
+                value={injuredCount}
+                onChange={(e) => setInjuredCount(Number(e.target.value) || 0)}
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
+
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              Deceased
+              <input
+                type="number"
+                min={0}
+                value={deceasedCount}
+                onChange={(e) => setDeceasedCount(Number(e.target.value) || 0)}
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
+          </div>
+
           {/* Description */}
           <div>
             <label className="block text-xs font-mono uppercase font-semibold text-slate-300 mb-1.5">
@@ -258,6 +311,28 @@ export const IncidentReportingModal: React.FC = () => {
               placeholder="Describe observations, current weather, affected roads or settlements..."
               className="w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
             />
+          </div>
+
+          <div className="grid grid-cols-1 gap-4">
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              Immediate medical needs
+              <textarea
+                rows={2}
+                value={medicalNeeds}
+                onChange={(e) => setMedicalNeeds(e.target.value)}
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
+
+            <label className="block text-xs font-mono uppercase font-semibold text-slate-300">
+              Suggested medicine names
+              <textarea
+                rows={2}
+                value={recommendedMedicines}
+                onChange={(e) => setRecommendedMedicines(e.target.value)}
+                className="mt-1.5 w-full bg-slate-950 border border-slate-700 rounded-lg p-3 text-sm text-slate-100 focus:outline-none focus:border-cyan-500"
+              />
+            </label>
           </div>
 
           {/* Photo Upload & AI Demo Analysis */}

@@ -92,6 +92,17 @@ export const Header: React.FC = () => {
             <PlusCircle className="w-4 h-4" />
             <span>REPORT INCIDENT</span>
           </button>
+
+          <button
+            onClick={() => {
+              const toggleEvent = new CustomEvent('terra-assistant-toggle');
+              window.dispatchEvent(toggleEvent);
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-950/60 text-cyan-200 text-xs font-bold shadow-md shadow-cyan-900/30 transition-all hover:bg-cyan-900/80"
+          >
+            <Shield className="w-3.5 h-3.5" />
+            <span>AI CHAT</span>
+          </button>
         </div>
 
       </div>
